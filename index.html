@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RPS.AI — Rock · Paper · Scissors vs AI</title>
+    <meta name="description"
+        content="Play Rock · Paper · Scissors against an adaptive AI. Clean dark UI with neon vibes. Created by Priyanshu." />
+    <link rel="preload" href="styles.css" as="style">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Ctext y='50' font-size='48'%3E✊%3C/text%3E%3C/svg%3E">
+</head>
+
+<body>
+    <!-- Animated background -->
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+    <div class="noise-overlay" aria-hidden="true"></div>
+
+    <header class="site-header container">
+        <div class="brand">
+            <span class="logo">🤖</span>
+            <h1>RPS<span class="accent">.AI</span></h1>
+        </div>
+        <nav class="actions">
+            <button id="modeToggle" class="chip" aria-pressed="true" title="Toggle AI mode">AI: Adaptive</button>
+            <button id="resetBtn" class="chip ghost" title="Reset scores and history">Reset</button>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero glass">
+            <div class="hero-text">
+                <h2>Rock · Paper · Scissors — <span class="grad">vs AI</span></h2>
+                <p class="sub">A playful, professional dark UI with neon vibes. The AI learns your habits.</p>
+            </div>
+            <div class="scoreboard" role="status" aria-live="polite">
+                <div class="score">
+                    <span class="label">You</span>
+                    <span id="playerScore" class="value">0</span>
+                </div>
+                <div class="score">
+                    <span class="label">AI</span>
+                    <span id="aiScore" class="value">0</span>
+                </div>
+                <div class="score">
+                    <span class="label">Draws</span>
+                    <span id="draws" class="value">0</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="play glass">
+            <h3 class="section-title">Make your move</h3>
+            <div class="buttons">
+                <button class="rps-btn" data-move="rock" aria-label="Rock">
+                    <svg viewBox="0 0 48 48" class="icon">
+                        <path d="M9 28c0-6 4-11 10-12l3-5 8 2 5 6v9l-3 7-10 4-9-4-4-7z" />
+                    </svg>
+                    <span>Rock</span>
+                </button>
+                <button class="rps-btn" data-move="paper" aria-label="Paper">
+                    <svg viewBox="0 0 48 48" class="icon">
+                        <path d="M14 6h18l6 7v23a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6V12a6 6 0 0 1 6-6zM32 6v7h6" />
+                    </svg>
+                    <span>Paper</span>
+                </button>
+                <button class="rps-btn" data-move="scissors" aria-label="Scissors">
+                    <svg viewBox="0 0 48 48" class="icon">
+                        <path
+                            d="M11 13a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm26 0a5 5 0 1 1 0 10 5 5 0 0 1 0-10zM22 24l-8 14m12-14l8 14" />
+                    </svg>
+                    <span>Scissors</span>
+                </button>
+            </div>
+
+            <div id="roundResult" class="result" aria-live="polite"></div>
+
+            <div class="history-wrap">
+                <h4>Round History</h4>
+                <ul id="history" class="history" aria-label="Round history"></ul>
+            </div>
+        </section>
+
+        <section class="about glass">
+            <h3>About the creator</h3>
+            <div class="author">
+                <div class="avatar" aria-hidden="true">P</div>
+                <div class="bio">
+                    <p class="name">DIXIKA</p>
+                    <p class="statement">
+                        Hello its me the creator of this website...Hope you will love to play RPS with the Ai modle...If
+                        you have any suggestion you can contact me through mail...hope you are having a good day..take
+                        care and eat healthy..!
+                    </p>
+                    <p class="contact">
+                        <a href="mailto:dixika2001@gmail.com">dixika2001@gmail.com</a>
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer container">
+        <p>© <span id="year"></span> RPS.AI · Built for fun and learning.</p>
+    </footer>
+
+    <script src="script.js" defer></script>
+</body>
+
+</html>
